@@ -1,0 +1,40 @@
+% nmcli, avancé, advanced, network
+
+# Créer un point d'accès Wi-Fi (hotspot)
+nmcli device wifi hotspot ifname <interface> ssid "<nom_hotspot>" password "<mot_de_passe>"
+
+# Modifier la priorité d'une connexion
+nmcli connection modify "<nom_connexion>" connection.autoconnect-priority <priorité>
+
+# Activer/désactiver la connexion automatique
+nmcli connection modify "<nom_connexion>" connection.autoconnect <yes_no>
+
+# Afficher les profils VPN disponibles
+nmcli connection show | grep vpn
+
+# Configurer un proxy système
+nmcli connection modify "<nom_connexion>" proxy.method manual proxy.http-url "http://<proxy_host>:<proxy_port>"
+
+# Afficher les paramètres Wi-Fi actuels
+nmcli -f WIFI-PROPERTIES device show <interface_wifi>
+
+# Modifier le nom d'hôte
+nmcli general hostname <nouveau_nom_hote>
+
+# Recharger les connexions depuis les fichiers de configuration
+nmcli connection reload
+
+# Afficher l'état de la connectivité Internet
+nmcli networking connectivity
+
+# Activer/désactiver complètement le réseau
+nmcli networking <on_off>
+
+$ interface_wifi: nmcli device | grep wifi | awk '{print $1}'
+$ priorité: echo {-999..999} | tr ' ' '\n'
+$ yes_no: echo -e "yes\nno"
+$ on_off: echo -e "on\noff"
+$ proxy_host: echo "proxy.example.com"
+$ proxy_port: echo "8080"
+$ nouveau_nom_hote: hostname
+$ nom_hotspot: echo "MonHotspot"

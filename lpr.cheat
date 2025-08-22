@@ -1,0 +1,50 @@
+% lpr, impression, print, printer
+
+# Imprimer un fichier
+lpr <fichier>
+
+# Imprimer plusieurs fichiers
+lpr <fichier1> <fichier2> <fichier3>
+
+# Imprimer un fichier avec un nombre de copies spécifique
+lpr -#<nombre_copies> <fichier>
+
+# Imprimer un fichier en recto verso
+lpr -o sides=two-sided-long-edge <fichier>
+
+# Imprimer en utilisant une imprimante spécifique
+lpr -P <nom_imprimante> <fichier>
+
+# Imprimer avec une priorité spécifique (1 à 100, 1 étant la plus haute)
+lpr -q <priorité> <fichier>
+
+# Imprimer une plage de pages spécifique
+lpr -o page-ranges=<plage_pages> <fichier>
+
+# Imprimer en mode paysage
+lpr -o orientation-requested=4 <fichier>
+
+# Imprimer en mode portrait
+lpr -o orientation-requested=3 <fichier>
+
+# Imprimer avec une qualité d'impression spécifique
+lpr -o print-quality=<qualité> <fichier>
+
+# Imprimer en mode brouillon
+lpr -o draft <fichier>
+
+# Imprimer sans bannière
+lpr -o job-sheets=none <fichier>
+
+# Lister les imprimantes disponibles
+lpstat -p
+
+# Lister les travaux d'impression en cours
+lpstat -o
+
+$ fichier: find . -type f -not -path "*/\.*" | sort --- --multi --expand
+$ nom_imprimante: lpstat -p | awk '{print $2}'
+$ nombre_copies: echo {1..10}
+$ priorité: echo {1..100}
+$ plage_pages: echo "1-5,7,9-11"
+$ qualité: echo -e "3\n4\n5" # 3: basse, 4: normale, 5: haute

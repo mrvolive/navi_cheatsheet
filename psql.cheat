@@ -1,0 +1,4 @@
+% postgres, sql, psql, postgresql
+
+# Ouvrir la base de donnée pcadb en tant que l'utilisateur pca
+PGPASSWORD=pca_lic psql -p 5600 -h localhost -U pca -d pcadb

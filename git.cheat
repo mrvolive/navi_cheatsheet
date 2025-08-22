@@ -1,0 +1,76 @@
+% git, versionnement, vcs
+
+# Initialiser un dépôt local
+git init
+
+# Cloner un dépôt distant
+git clone <url>
+
+# Afficher le statut des modifications
+git status
+
+# Ajouter un fichier au suivi (staging)
+git add <fichier>
+
+# Ajouter tous les fichiers modifiés et les nouveaux fichiers
+git add .
+
+# Retirer un fichier de la zone de staging (inverse de 'add')
+git restore --staged <fichier>
+
+# Annuler les modifications locales sur un fichier (depuis le dernier commit)
+git restore <fichier>
+
+# Comparer les modifications du répertoire de travail avec la zone de staging
+git diff <fichier>
+
+# Comparer les modifications de la zone de staging avec le dernier commit
+git diff --staged <fichier>
+
+# Valider les modifications (commit)
+git commit -m "<message>"
+
+# Valider en ajoutant directement tous les fichiers déjà suivis
+git commit -am "<message>"
+
+# Afficher l'historique des commits de manière concise
+git log --oneline --graph --decorate
+
+# Lister les branches locales
+git branch
+
+# Créer une nouvelle branche
+git branch <nouvelle_branche>
+
+# Changer de branche
+git checkout <branche>
+
+# Créer et changer de branche en une seule commande
+git checkout -b <nouvelle_branche>
+
+# Fusionner une branche dans la branche actuelle
+git merge <branche_a_fusionner>
+
+# Envoyer les commits vers le dépôt distant
+git push <remote> <branche>
+
+# Récupérer et fusionner les modifications du dépôt distant
+git pull <remote> <branche>
+
+# Lister les dépôts distants configurés
+git remote -v
+
+# Ajouter un nouveau dépôt distant
+git remote add <nom_remote> <url>
+
+# Supprimer un dépôt distant
+git remote remove <remote>
+
+$ url: echo "https://github.com/user/repo.git"
+$ fichier: git ls-files --modified --others --exclude-standard | sort --- --multi --expand
+$ message: echo "Votre message de commit"
+$ nouvelle_branche: echo "nouvelle-fonctionnalite"
+$ branche: git branch --format='%(refname:short)'
+$ branche_a_fusionner: git branch --format='%(refname:short)' | grep -v "$(git rev-parse --abbrev-ref HEAD)"
+$ remote: git remote
+$ nom_remote: echo "origin"

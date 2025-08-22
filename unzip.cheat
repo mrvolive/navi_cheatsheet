@@ -1,0 +1,47 @@
+% zip, extraction, archive, compression
+
+# Extraire tout le contenu d'un fichier ZIP dans le répertoire courant
+unzip <fichier_zip>
+
+# Extraire tout le contenu d'un fichier ZIP vers un répertoire spécifique
+unzip <fichier_zip> -d <repertoire_destination>
+
+# Extraire un fichier spécifique d'une archive ZIP
+unzip <fichier_zip> <fichier_a_extraire>
+
+# Extraire un sous-répertoire spécifique d'une archive ZIP
+unzip <fichier_zip> "<sous_repertoire>/*" -d <repertoire_destination>
+
+# Lister le contenu d'une archive ZIP sans l'extraire
+unzip -l <fichier_zip>
+
+# Extraire tous les fichiers sans recréer les répertoires
+unzip -j <fichier_zip>
+
+# Extraire en remplaçant les fichiers existants sans demander
+unzip -o <fichier_zip>
+
+# Extraire sans remplacer les fichiers existants (ne pas écraser)
+unzip -n <fichier_zip>
+
+# Extraire avec un mot de passe
+unzip -P <mot_de_passe> <fichier_zip>
+
+# Extraire en mode silencieux (sans afficher les fichiers extraits)
+unzip -q <fichier_zip>
+
+# Tester l'intégrité d'une archive ZIP sans l'extraire
+unzip -t <fichier_zip>
+
+# Extraire seulement les fichiers correspondant à un motif
+unzip <fichier_zip> -d <repertoire_destination> "*.txt"
+
+# Extraire en excluant certains fichiers ou répertoires
+unzip <fichier_zip> -x "<motif_a_exclure>"
+
+$ fichier_zip: find . -name "*.zip" -type f 2>/dev/null || echo "Aucun fichier ZIP trouvé"
+$ repertoire_destination: find . -type d | sort
+$ sous_repertoire: unzip -l <fichier_zip> | awk '{if (NF >= 4) {path=""; for (i=4; i<=NF; i++) {if (i>4) path=path " "; path=path $i} if (path != "" && path !~ /^Archive:/ && path !~ /^Length/ && path !~ /^-+$/ && path ~ /\/$/) {sub(/\/$/, "", path); print path}}}'
+$ fichier_a_extraire: unzip -l <fichier_zip> | grep -v "Archive:" | grep -v "Length" | grep -v "------" | grep -v "^ *$" | awk '{print $NF}' | sort
+$ mot_de_passe: echo "Entrez un mot de passe"
+$ motif_a_exclure: echo "*.log *.tmp *.bak" | tr ' ' '\n'

@@ -1,0 +1,33 @@
+% gzip, avancé, advanced, compression
+
+# Compresser avec le meilleur taux de compression (plus lent)
+gzip -9 <fichier>
+
+# Compresser avec la compression la plus rapide (taux moindre)
+gzip -1 <fichier>
+
+# Compresser tous les fichiers d'un répertoire individuellement
+find <repertoire> -type f -exec gzip {} \;
+
+# Compresser tous les fichiers d'un répertoire sauf certaines extensions
+find <repertoire> -type f ! -name "*.jpg" ! -name "*.png" -exec gzip {} \;
+
+# Compresser et renommer avec une extension personnalisée
+gzip -c <fichier> > <fichier>.custom.gz
+
+# Compresser en affichant le taux de compression
+gzip -v <fichier>
+
+# Compresser en utilisant un algorithme spécifique (deflate, lzw, lzma)
+gzip --best <fichier>
+
+# Décompresser en conservant la date de modification originale
+gunzip --no-name <fichier_gz>
+
+# Compresser avec stdout et rediriger vers un fichier (conserve l'original)
+gzip -c <fichier> > <fichier>.gz
+
+# Décompresser tous les fichiers .gz d'un répertoire
+find <repertoire> -name "*.gz" -exec gunzip {} \;
+
+$ repertoire: find . -type d | sort

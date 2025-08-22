@@ -1,0 +1,52 @@
+% tar, archive, compression, fichiers
+
+# Créer une archive tar
+tar -cf <nom_archive>.tar <fichiers_ou_dossiers>
+
+# Créer une archive tar compressée (tar.gz)
+tar -czf <nom_archive>.tar.gz <fichiers_ou_dossiers>
+
+# Créer une archive tar compressée avec bzip2 (tar.bz2)
+tar -cjf <nom_archive>.tar.bz2 <fichiers_ou_dossiers>
+
+# Créer une archive tar compressée avec xz (tar.xz)
+tar -cJf <nom_archive>.tar.xz <fichiers_ou_dossiers>
+
+# Extraire une archive tar
+tar -xf <archive_tar>
+
+# Extraire une archive tar dans un répertoire spécifique
+tar -xf <archive_tar> -C <repertoire_destination>
+
+# Extraire des fichiers spécifiques d'une archive tar
+tar -xf <archive_tar> <fichiers_a_extraire>
+
+# Lister le contenu d'une archive tar sans l'extraire
+tar -tf <archive_tar>
+
+# Lister le contenu détaillé d'une archive tar
+tar -tvf <archive_tar>
+
+# Ajouter des fichiers à une archive tar existante
+tar -rf <archive_tar> <fichiers_a_ajouter>
+
+# Mettre à jour des fichiers dans une archive tar existante
+tar -uf <archive_tar> <fichiers_a_mettre_a_jour>
+
+# Compresser avec un niveau de compression spécifique (1-9)
+tar -czf <nom_archive>.tar.gz --options=gzip:compression-level=<niveau> <fichiers_ou_dossiers>
+
+# Créer une archive tar avec exclusion de fichiers ou dossiers
+tar -czf <nom_archive>.tar.gz <fichiers_ou_dossiers> --exclude=<motif_exclusion>
+
+# Créer une archive tar en préservant les permissions et propriétaires
+tar -cpzf <nom_archive>.tar.gz <fichiers_ou_dossiers>
+
+$ archive_tar: find . -name "*.tar*" -type f 2>/dev/null || echo "Aucune archive tar trouvée"
+$ fichiers_ou_dossiers: find . -maxdepth 1 -not -path "*/\.*" | sort --- --multi --expand
+$ fichiers_a_extraire: tar -tf <archive_tar> 2>/dev/null | sort --- --multi --expand
+$ fichiers_a_ajouter: find . -type f -not -path "*/\.*" | sort --- --multi --expand
+$ fichiers_a_mettre_a_jour: find . -type f -not -path "*/\.*" | sort --- --multi --expand
+$ repertoire_destination: find . -type d | sort
+$ niveau: echo -e "1\n2\n3\n4\n5\n6\n7\n8\n9"
+$ motif_exclusion: echo -e "*.log\n*.tmp\n*.bak\n.git/\n.svn/" --- --multi --expand

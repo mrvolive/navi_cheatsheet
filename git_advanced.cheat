@@ -1,0 +1,83 @@
+% git, versionnement, vcs, avancé, advanced
+
+# Restaurer un fichier à l'état d'un commit spécifique
+git checkout <commit> -- <fichier>
+
+# Comparer un fichier entre le répertoire de travail et un commit spécifique
+git diff <commit> -- <fichier>
+
+# Comparer un fichier entre deux commits
+git diff <commit1> <commit2> -- <fichier>
+
+# Afficher l'historique détaillé des modifications pour fichier (qui, quand, quoi)
+git log -p --follow -- <fichier>
+
+# Voir qui a modifié chaque ligne d'un fichier et dans quel commi
+git blame <fichier>
+
+# Réorganiser les commits sur une autre branche (rebase)
+git rebase <branche_base>
+
+# Continuer un rebase après résolution de conflits
+git rebase --continue
+
+# Annuler un rebase en cours
+git rebase --abort
+
+# Mettre de côté les modifications non validées
+git stash push -m "<nom_stash>"
+
+# Lister les modifications mises de côté (stashes)
+git stash list
+
+# Appliquer la dernière modification mise de côté (et la supprime de la liste)
+git stash pop
+
+# Appliquer une modification spécifique de la liste (sans la supprimer)
+git stash apply <stash>
+
+# Supprimer une modification spécifique de la liste
+git stash drop <stash>
+
+# Créer un tag annoté (recommandé)
+git tag -a <nom_tag> -m "<message_tag>"
+
+# Lister tous les tags
+git tag
+
+# Envoyer un tag spécifique vers le dépôt distant
+git push <remote> <nom_tag>
+
+# Envoyer tous les tags vers le dépôt distant
+git push --tags
+
+# Annuler le dernier commit, en conservant les modifications dans le working directory
+git reset --soft HEAD~1
+
+# Annuler le dernier commit et les modifications associées (dangereux)
+git reset --hard HEAD~1
+
+# Créer un nouveau commit qui annule les changements d'un commit existant
+git revert <commit>
+
+# Appliquer un commit spécifique d'une autre branche sur la branche actuelle
+git cherry-pick <commit>
+
+# Afficher l'historique de toutes les actions (même les resets, etc.)
+git reflog
+
+# Nettoyer les fichiers non suivis (mode interactif)
+git clean -i
+
+# Supprimer les fichiers et dossiers non suivis (dangereux)
+git clean -fd
+
+$ branche_base: git branch --format='%(refname:short)' | grep -v "$(git rev-parse --abbrev-ref HEAD)"
+$ nom_stash: echo "Travail en cours"
+$ stash: git stash list | awk -F: '{print $1}'
+$ nom_tag: echo "v1.0.0"
+$ message_tag: echo "Publication de la version 1.0.0"
+$ commit: git log --oneline --pretty=format:'%h' -n 15
+$ commit1: git log --oneline --pretty=format:'%h' -n 15
+$ commit2: git log --oneline --pretty=format:'%h' -n 15
+$ remote: git remote

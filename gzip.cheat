@@ -1,0 +1,40 @@
+% gunzip, gzip, compression, décompression
+
+# Décompresser un fichier .gz (remplace le fichier original)
+gunzip <fichier_gz>
+
+# Décompresser un fichier .gz en conservant le fichier original
+gunzip -c <fichier_gz> > <fichier_destination>
+
+# Décompresser plusieurs fichiers .gz
+gunzip <fichiers_gz>
+
+# Décompresser récursivement tous les fichiers .gz dans les sous-répertoires
+find . -name "*.gz" -type f -exec gunzip {} \;
+
+# Décompresser un fichier .gz et afficher son contenu
+gunzip -c <fichier_gz> | less
+
+# Tester l'intégrité d'un fichier .gz sans le décompresser
+gunzip -t <fichier_gz>
+
+# Afficher des informations sur un fichier .gz
+gunzip -l <fichier_gz>
+
+# Décompresser avec un niveau de verbosité élevé
+gunzip -v <fichier_gz>
+
+# Décompresser en forçant l'écrasement des fichiers existants
+gunzip -f <fichier_gz>
+
+# Compresser un fichier avec gzip (pour référence)
+gzip <fichier>
+
+# Compresser un fichier avec gzip en spécifiant le niveau de compression (1-9)
+gzip -<niveau> <fichier>
+
+$ fichier_gz: find . -name "*.gz" -type f 2>/dev/null || echo "Aucun fichier .gz trouvé" --- --multi --expand
+$ fichiers_gz: find . -name "*.gz" -type f 2>/dev/null || echo "Aucun fichier .gz trouvé" --- --multi --expand
+$ fichier: find . -type f -not -name "*.gz" | sort --- --multi --expand
+$ fichier_destination: echo "${fichier_gz%.gz}"
+$ niveau: echo -e "1\n2\n3\n4\n5\n6\n7\n8\n9"

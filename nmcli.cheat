@@ -1,0 +1,60 @@
+% nmcli, réseau, network, wifi, ethernet
+
+# Afficher toutes les connexions
+nmcli connection show
+
+# Afficher les connexions actives
+nmcli connection show --active
+
+# Créer une connexion Wi-Fi
+nmcli connection add type wifi con-name "<nom_connexion>" ifname <interface> ssid "<nom_reseau>"
+
+# Se connecter à un réseau Wi-Fi
+nmcli device wifi connect "<ssid>" password "<mot_de_passe>"
+
+# Activer une connexion
+nmcli connection up "<nom_connexion>"
+
+# Désactiver une connexion
+nmcli connection down "<nom_connexion>"
+
+# Supprimer une connexion
+nmcli connection delete "<nom_connexion>"
+
+# Afficher tous les périphériques
+nmcli device
+
+# Afficher les réseaux Wi-Fi disponibles
+nmcli device wifi list
+
+# Activer un périphérique
+nmcli device connect "<interface>"
+
+# Désactiver un périphérique
+nmcli device disconnect "<interface>"
+
+# Activer le Wi-Fi
+nmcli radio wifi on
+
+# Désactiver le Wi-Fi (mode avion)
+nmcli radio wifi off
+
+# Configurer une adresse IP statique
+nmcli connection modify "<nom_connexion>" ipv4.addresses "<ip_avec_masque>" ipv4.gateway "<passerelle>" ipv4.dns "<dns>" ipv4.method manual
+
+# Configurer en DHCP
+nmcli connection modify "<nom_connexion>" ipv4.method auto
+
+# Afficher le statut général
+nmcli general status
+
+# Afficher les informations détaillées d'un périphérique
+nmcli --pretty --fields ALL device show <interface>
+
+$ interface: nmcli device | grep -v "^DEVICE" | awk '{print $1}'
+$ nom_connexion: nmcli connection show | grep -v "^NAME" | awk '{print $1}'
+$ ssid: nmcli device wifi list | grep -v "^IN-USE" | awk '{print $2}'
+$ ip_avec_masque: echo "192.168.1.2/24"
+$ passerelle: echo "192.168.1.1"
+$ dns: echo "8.8.8.8,1.1.1.1"
+$ mot_de_passe: echo "Entrez le mot de passe Wi-Fi"

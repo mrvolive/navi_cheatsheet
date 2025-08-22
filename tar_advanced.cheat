@@ -1,0 +1,36 @@
+% tar, avancé, advanced, archive
+
+# Créer une archive tar divisée en volumes de taille spécifique
+tar -cf - <fichiers_ou_dossiers> | split -b <taille_volume> - <nom_archive>.tar.part
+
+# Reconstituer une archive tar divisée
+cat <nom_archive>.tar.part* > <nom_archive>.tar
+
+# Créer une archive tar avec vérification d'erreurs
+tar --verify -czf <nom_archive>.tar.gz <fichiers_ou_dossiers>
+
+# Créer une archive tar avec compression parallèle (plus rapide sur multi-cœurs)
+tar -cf - <fichiers_ou_dossiers> | pigz -p <nb_threads> > <nom_archive>.tar.gz
+
+# Créer une archive tar avec un fichier d'exclusion
+tar -czf <nom_archive>.tar.gz -X <fichier_exclusion> <fichiers_ou_dossiers>
+
+# Extraire en conservant les dates de modification
+tar -xf <archive_tar> --same-owner --preserve-permissions
+
+# Extraire en ignorant les chemins absolus
+tar -xf <archive_tar> --strip-components=<nombre_niveaux>
+
+# Comparer les fichiers dans une archive avec les fichiers locaux
+tar -df <archive_tar>
+
+# Créer une archive tar chiffrée avec GPG
+tar -czf - <fichiers_ou_dossiers> | gpg -c > <nom_archive>.tar.gz.gpg
+
+# Déchiffrer et extraire une archive tar chiffrée avec GPG
+gpg -d <nom_archive>.tar.gz.gpg | tar -xzf -
+
+$ taille_volume: echo -e "1M\n10M\n100M\n1G"
+$ nb_threads: echo -e "2\n4\n8\n$(nproc)"
+$ fichier_exclusion: find . -type f -name "*.exclude" 2>/dev/null || echo "exclusions.txt"
+$ nombre_niveaux: echo -e "1\n2\n3\n4\n5"
